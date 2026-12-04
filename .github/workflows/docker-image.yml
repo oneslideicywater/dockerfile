@@ -30,7 +30,7 @@ jobs:
     - name: Archive production artifacts
       uses: actions/upload-artifact@v7
       with:
-        name: images
+        name: nginx-images
         path: |
           nginx-1.30.8-arm64.tar
           nginx-1.30.8-amd64.tar
