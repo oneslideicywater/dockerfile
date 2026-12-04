@@ -42,14 +42,14 @@ jobs:
     - name: Pull images
       run: |
 
-          docker pull --platform linux/arm64 rabbitmq:3.11.28-management
-          docker tag rabbitmq:3.11.28-management rabbitmq:3.11.28-management-arm64
+          docker pull --platform linux/arm64 nginx:1.30.8
+          docker tag nginx:1.30.8 nginx:1.30.8-arm64
 
-          docker pull --platform linux/amd64 rabbitmq:3.11.28-management
-          docker tag rabbitmq:3.11.28-management rabbitmq:3.11.28-management-amd64 
+          docker pull --platform linux/amd64 nginx:1.30.8
+          docker tag nginx:1.30.8 nginx:1.30.8-amd64 
       
-          docker save -o rabbitmq-3.11.28-management-arm64.tar rabbitmq:3.11.28-management-arm64 
-          docker save -o rabbitmq-3.11.28-management-amd64.tar rabbitmq:3.11.28-management-amd64 
+          docker save -o nginx-1.30.8-arm64.tar nginx:1.30.8-arm64 
+          docker save -o nginx-1.30.8-amd64.tar nginx:1.30.8-amd64 
         
 
           
@@ -78,6 +78,6 @@ jobs:
       with:
         name: images
         path: |
-          rabbitmq-3.11.28-management-arm64.tar
-          rabbitmq-3.11.28-management-amd64.tar
+          nginx-1.30.8-arm64.tar
+          nginx-1.30.8-amd64.tar
           
