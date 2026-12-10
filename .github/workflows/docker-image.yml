@@ -17,14 +17,14 @@ jobs:
     - name: Pull images
       run: |
 
-          docker pull --platform linux/arm64 nginx:1.30.8
-          docker tag nginx:1.30.8 nginx:1.30.8-arm64
+          docker pull --platform linux/arm64 ghcr.io/finsys/hawser:latest
+          docker tag ghcr.io/finsys/hawser:latest ghcr.io/finsys/hawser:latest-arm64
 
-          docker pull --platform linux/amd64 nginx:1.30.8
-          docker tag nginx:1.30.8 nginx:1.30.8-amd64 
+          docker pull --platform linux/amd64 ghcr.io/finsys/hawser:latest
+          docker tag ghcr.io/finsys/hawser:latest ghcr.io/finsys/hawser:latest-amd64 
       
-          docker save -o nginx-1.30.8-arm64.tar nginx:1.30.8-arm64 
-          docker save -o nginx-1.30.8-amd64.tar nginx:1.30.8-amd64 
+          docker save -o hawser-arm64.tar ghcr.io/finsys/hawser:latest-arm64 
+          docker save -o hawser-amd64.tar ghcr.io/finsys/hawser:latest-amd64 
         
 
     - name: Archive production artifacts
@@ -32,6 +32,6 @@ jobs:
       with:
         name: nginx-images
         path: |
-          nginx-1.30.8-arm64.tar
-          nginx-1.30.8-amd64.tar
+          hawser-arm64.tar
+          hawser-amd64.tar
           
