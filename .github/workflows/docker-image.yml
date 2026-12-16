@@ -18,14 +18,14 @@ jobs:
       run: |
 
     
-          docker pull --platform linux/arm64 gcr.io/cadvisor/cadvisor:latest
-          docker tag gcr.io/cadvisor/cadvisor:latest gcr.io/cadvisor/cadvisor:latest-arm64
+          docker pull --platform linux/arm64 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2
+          docker tag gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-arm64
 
-          docker pull --platform linux/amd64 gcr.io/cadvisor/cadvisor:latest
-          docker tag gcr.io/cadvisor/cadvisor:latest gcr.io/cadvisor/cadvisor:latest-amd64 
+          docker pull --platform linux/amd64 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2
+          docker tag gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-amd64 
       
-          docker save -o cadvisor-arm64.tar gcr.io/cadvisor/cadvisor:latest-arm64 
-          docker save -o cadvisor-amd64.tar gcr.io/cadvisor/cadvisor:latest-amd64 
+          docker save -o cadvisor-arm64.tar gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-arm64 
+          docker save -o cadvisor-amd64.tar gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-amd64 
         
 
     - name: Archive production artifacts
