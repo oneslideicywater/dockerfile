@@ -18,14 +18,14 @@ jobs:
       run: |
 
     
-          docker pull --platform linux/arm64 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2
-          docker tag gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-arm64
+          docker pull --platform linux/arm64 percona/mongodb_exporter:0.40.0
+          docker tag percona/mongodb_exporter:0.40.0 percona/mongodb_exporter:0.40.0-arm64
 
-          docker pull --platform linux/amd64 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2
-          docker tag gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2 gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-amd64 
+          docker pull --platform linux/amd64 percona/mongodb_exporter:0.40.0
+          docker tag percona/mongodb_exporter:0.40.0 percona/mongodb_exporter:0.40.0-amd64 
       
-          docker save -o cadvisor-arm64.tar gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-arm64 
-          docker save -o cadvisor-amd64.tar gcr.io/cadvisor/cadvisor:no-new-use-public-image-v0.49.2-amd64 
+          docker save -o mongodb_exporter-arm64.tar percona/mongodb_exporter:0.40.0-arm64 
+          docker save -o mongodb_exporter-amd64.tar percona/mongodb_exporter:0.40.0-amd64 
         
 
     - name: Archive production artifacts
@@ -33,6 +33,6 @@ jobs:
       with:
         name: nginx-images
         path: |
-          cadvisor-arm64.tar
-          cadvisor-amd64.tar
+          mongodb_exporter-arm64.tar
+          mongodb_exporter-amd64.tar
           
