@@ -18,14 +18,14 @@ jobs:
       run: |
 
     
-          docker pull --platform linux/arm64 percona/mongodb_exporter:0.40.0
-          docker tag percona/mongodb_exporter:0.40.0 percona/mongodb_exporter:0.40.0-arm64
+          docker pull --platform linux/arm64 redis:7.4.12
+          docker tag redis:7.4.12 redis:7.4.12-arm64
 
-          docker pull --platform linux/amd64 percona/mongodb_exporter:0.40.0
-          docker tag percona/mongodb_exporter:0.40.0 percona/mongodb_exporter:0.40.0-amd64 
+          docker pull --platform linux/amd64 redis:7.4.12
+          docker tag redis:7.4.12 redis:7.4.12-amd64 
       
-          docker save -o mongodb_exporter-arm64.tar percona/mongodb_exporter:0.40.0-arm64 
-          docker save -o mongodb_exporter-amd64.tar percona/mongodb_exporter:0.40.0-amd64 
+          docker save -o redis-7.4.12-arm64.tar redis:7.4.12-arm64 
+          docker save -o redis-7.4.12-amd64.tar redis:7.4.12-amd64 
         
 
     - name: Archive production artifacts
@@ -33,6 +33,6 @@ jobs:
       with:
         name: nginx-images
         path: |
-          mongodb_exporter-arm64.tar
-          mongodb_exporter-amd64.tar
+          redis-7.4.12-arm64.tar
+          redis-7.4.12-amd64.tar
           
