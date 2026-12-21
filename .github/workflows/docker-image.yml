@@ -18,21 +18,21 @@ jobs:
       run: |
 
     
-          docker pull --platform linux/arm64 redis:7.4.12
-          docker tag redis:7.4.12 redis:7.4.12-arm64
+          docker pull --platform linux/arm64 mysql:8.0.46
+          docker tag mysql:8.0.46 mysql:8.0.46-arm64
 
-          docker pull --platform linux/amd64 redis:7.4.12
-          docker tag redis:7.4.12 redis:7.4.12-amd64 
+          docker pull --platform linux/amd64 mysql:8.0.46
+          docker tag mysql:8.0.46 mysql:8.0.46-amd64 
       
-          docker save -o redis-7.4.12-arm64.tar redis:7.4.12-arm64 
-          docker save -o redis-7.4.12-amd64.tar redis:7.4.12-amd64 
+          docker save -o mysql-8.0.46-arm64.tar mysql:8.0.46-arm64 
+          docker save -o mysql-8.0.46-amd64.tar mysql:8.0.46-amd64 
         
 
     - name: Archive production artifacts
       uses: actions/upload-artifact@v7
       with:
-        name: nginx-images
+        name: images-allarch
         path: |
-          redis-7.4.12-arm64.tar
-          redis-7.4.12-amd64.tar
+          mysql-8.0.46-arm64.tar
+          mysql-8.0.46-amd64.tar
           
