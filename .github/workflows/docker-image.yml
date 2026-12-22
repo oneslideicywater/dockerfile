@@ -20,14 +20,14 @@ jobs:
     
           docker pull --platform linux/arm64 prom/alertmanager:v0.35.1
           docker tag prom/alertmanager:v0.35.1 prom/alertmanager:v0.35.1-arm64
-          docker save -o alertmanager-v0.35.1-arm64.tar prom/alertmanager:v0.35.1-arm64 
+          # docker save -o alertmanager-v0.35.1-arm64.tar prom/alertmanager:v0.35.1-arm64 
      
 
 
 
           docker pull --platform linux/amd64 prom/alertmanager:v0.35.1
           docker tag prom/alertmanager:v0.35.1 prom/alertmanager:v0.35.1-amd64 
-          docker save -o alertmanager-v0.35.1-amd64.tar prom/alertmanager:v0.35.1-amd64 
+          # docker save -o alertmanager-v0.35.1-amd64.tar prom/alertmanager:v0.35.1-amd64 
         
 
     - name: Archive production artifacts
