@@ -18,14 +18,14 @@ jobs:
       run: |
 
     
-          docker pull --platform linux/arm64 rustfs/rustfs:1.1.0
-          docker tag rustfs/rustfs:1.1.0 rustfs/rustfs:1.1.0-arm64
+          docker pull --platform linux/arm64 prom/alertmanager:v0.26.0
+          docker tag prom/alertmanager:v0.26.0 prom/alertmanager:v0.26.0-arm64
 
-          docker pull --platform linux/amd64 rustfs/rustfs:1.1.0
-          docker tag rustfs/rustfs:1.1.0 rustfs/rustfs:1.1.0-amd64 
+          docker pull --platform linux/amd64 prom/alertmanager:v0.26.0
+          docker tag prom/alertmanager:v0.26.0 prom/alertmanager:v0.26.0-amd64 
       
-          docker save -o rustfs-1.1.0-arm64.tar rustfs/rustfs:1.1.0-arm64 
-          docker save -o rustfs-1.1.0-amd64.tar rustfs/rustfs:1.1.0-amd64 
+          docker save -o alertmanager-v0.26.0-arm64.tar prom/alertmanager:v0.26.0-arm64 
+          docker save -o alertmanager-v0.26.0-amd64.tar prom/alertmanager:v0.26.0-amd64 
         
 
     - name: Archive production artifacts
@@ -33,6 +33,6 @@ jobs:
       with:
         name: images-allarch
         path: |
-          rustfs-1.1.0-arm64.tar
-          rustfs-1.1.0-amd64.tar
+          alertmanager-v0.26.0-arm64.tar
+          alertmanager-v0.26.0-amd64.tar
           
