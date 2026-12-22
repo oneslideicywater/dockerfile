@@ -16,23 +16,23 @@ jobs:
         run: |
           skopeo copy \
             --override-arch arm64 \
-            docker://redis:7.4.12 \
-            docker-archive:redis-7.4.12-arm64.tar:redis:7.4.12-arm64
+            docker://mongo:4.4.30 \
+            docker-archive:mongo-4.4.30-arm64.tar:mongo:4.4.30-arm64
 
           skopeo copy \
             --override-arch amd64 \
-            docker://redis:7.4.12 \
-            docker-archive:redis-7.4.12-amd64.tar:redis:7.4.12-amd64
+            docker://mongo:4.4.30 \
+            docker-archive:mongo-4.4.30-amd64.tar:mongo:4.4.30-amd64
 
       - name: Verify arch
         run: |
-          skopeo inspect docker-archive:redis-7.4.12-arm64.tar | jq '.Architecture'
-          skopeo inspect docker-archive:redis-7.4.12-amd64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:mongo-4.4.30-arm64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:mongo-4.4.30-amd64.tar | jq '.Architecture'
 
       - name: Archive production artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: redis-7.4.12
+          name: mongo-4.4.30
           path: |
-            redis-7.4.12-arm64.tar
-            redis-7.4.12-amd64.tar
+            mongo-4.4.30-arm64.tar
+            mongo-4.4.30-amd64.tar
