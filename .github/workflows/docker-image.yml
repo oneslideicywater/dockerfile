@@ -16,23 +16,23 @@ jobs:
         run: |
           skopeo copy \
             --override-arch arm64 \
-            docker://mongo:4.4.30 \
-            docker-archive:mongo-4.4.30-arm64.tar:mongo:4.4.30-arm64
+            docker://prom/prometheus:v3.17.0 \
+            docker-archive:prometheus-v3.17.0-arm64.tar:prom/prometheus:v3.17.0-arm64
 
           skopeo copy \
             --override-arch amd64 \
-            docker://mongo:4.4.30 \
-            docker-archive:mongo-4.4.30-amd64.tar:mongo:4.4.30-amd64
+            docker://prom/prometheus:v3.17.0 \
+            docker-archive:prometheus-v3.17.0-amd64.tar:prom/prometheus:v3.17.0-amd64
 
       - name: Verify arch
         run: |
-          skopeo inspect docker-archive:mongo-4.4.30-arm64.tar | jq '.Architecture'
-          skopeo inspect docker-archive:mongo-4.4.30-amd64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:prometheus-v3.17.0-arm64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:prometheus-v3.17.0-amd64.tar | jq '.Architecture'
 
       - name: Archive production artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: mongo-4.4.30
+          name: prometheus-v3.17.0
           path: |
-            mongo-4.4.30-arm64.tar
-            mongo-4.4.30-amd64.tar
+            prometheus-v3.17.0-arm64.tar
+            prometheus-v3.17.0-amd64.tar
