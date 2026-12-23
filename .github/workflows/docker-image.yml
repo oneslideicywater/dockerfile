@@ -16,23 +16,23 @@ jobs:
         run: |
           skopeo copy \
             --override-arch arm64 \
-            docker://prom/prometheus:v3.17.0 \
-            docker-archive:prometheus-v3.17.0-arm64.tar:prom/prometheus:v3.17.0-arm64
+            docker://grafana/grafana:13.0 \
+            docker-archive:grafana-13.0-arm64.tar:grafana/grafana:13.0-arm64
 
           skopeo copy \
             --override-arch amd64 \
-            docker://prom/prometheus:v3.17.0 \
-            docker-archive:prometheus-v3.17.0-amd64.tar:prom/prometheus:v3.17.0-amd64
+            docker://grafana/grafana:13.0 \
+            docker-archive:grafana-13.0-amd64.tar:grafana/grafana:13.0-amd64
 
       - name: Verify arch
         run: |
-          skopeo inspect docker-archive:prometheus-v3.17.0-arm64.tar | jq '.Architecture'
-          skopeo inspect docker-archive:prometheus-v3.17.0-amd64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:grafana-13.0-arm64.tar | jq '.Architecture'
+          skopeo inspect docker-archive:grafana-13.0-amd64.tar | jq '.Architecture'
 
       - name: Archive production artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: prometheus-v3.17.0
+          name: grafana-13.0
           path: |
-            prometheus-v3.17.0-arm64.tar
-            prometheus-v3.17.0-amd64.tar
+            grafana-13.0-arm64.tar
+            grafana-13.0-amd64.tar
